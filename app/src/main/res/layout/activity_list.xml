@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:background="@color/fondo_pantalla">
 
-    <!-- Barra de arriba: logo, titulo y boton del asistente -->
+    <!-- Barra de arriba: logo, titulo, boton de IA y boton X (Cerrar Sesion) -->
     <LinearLayout
         android:id="@+id/layoutBarraSuperior"
         android:layout_width="match_parent"
@@ -40,8 +40,24 @@
             style="@style/EstiloBotonGym"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:onClick="onAbrirIAClick"
             android:text="@string/btn_abrir_ia"
             android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCerrarSesion"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="44dp"
+            android:onClick="onCerrarSesionClick"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="X"
+            android:textColor="@color/color_peligro"
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <!-- Mensaje que se ve solo cuando la lista esta vacia -->
@@ -54,25 +70,19 @@
         android:text="@string/mensaje_lista_vacia"
         android:textAlignment="center"
         android:textColor="@color/texto_secundario"
-        android:textSize="15sp" />
+        android:textSize="15sp"
+        android:visibility="gone" />
 
-    <!-- ScrollView: deja desplazar la lista cuando no cabe en la pantalla -->
-    <ScrollView
-        android:id="@+id/scrollViewRutinas"
+    <!-- RecyclerView: Lista dinamica de ejercicios -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvEjercicios"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="16dp" />
 
-        <!-- Este LinearLayout parte vacio. Kotlin le agrega una fila por ejercicio guardado -->
-        <LinearLayout
-            android:id="@+id/layoutMisEjercicios"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp" />
-    </ScrollView>
-
-    <!-- Barra de abajo con los dos botones -->
+    <!-- Barra de abajo con el boton Agregar -->
     <LinearLayout
         android:id="@+id/layoutBarraInferior"
         android:layout_width="match_parent"
@@ -84,20 +94,10 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNuevaRutina"
             style="@style/EstiloBotonGym"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp"
+            android:onClick="onAgregarClick"
             android:text="@string/btn_nueva_rutina" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnCerrarSesion"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_cerrar_sesion"
-            android:textColor="@color/primario"
-            android:textSize="13sp" />
     </LinearLayout>
 
 </LinearLayout>

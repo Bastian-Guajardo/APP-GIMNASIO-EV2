@@ -1,24 +1,25 @@
 package com.example.migym
 
-/**
- * Aqui se guardan los ejercicios que la persona va agregando.
- * Es una lista en memoria: se borra al cerrar la app, pero sirve
- * para que la pantalla Agregar y la pantalla Lista compartan los datos.
- */
 object MisEjercicios {
 
-    val lista = mutableListOf<String>()
+    val lista = mutableListOf<Ejercicio>(
+        Ejercicio("Press de Banca", "Pecho", 4, "90 seg"),
+        Ejercicio("Sentadillas con Barra", "Piernas", 4, "120 seg"),
+        Ejercicio("Dominadas", "Espalda", 3, "60 seg"),
+        Ejercicio("Press Militar", "Hombros", 3, "60 seg"),
+        Ejercicio("Curl de Bíceps", "Brazos", 3, "45 seg"),
+        Ejercicio("Crunch Abdominal", "Abdomen", 4, "30 seg")
+    )
 
-    // Agrega un ejercicio solo si no estaba ya en la lista
-    fun agregar(ejercicio: String): Boolean {
-        if (lista.contains(ejercicio)) {
+    fun agregar(nombre: String, grupo: String): Boolean {
+        if (lista.any { it.nombre.equals(nombre, ignoreCase = true) }) {
             return false
         }
-        lista.add(ejercicio)
+        lista.add(Ejercicio(nombre, grupo, 3, "60 seg"))
         return true
     }
 
-    fun quitar(ejercicio: String) {
-        lista.remove(ejercicio)
+    fun quitar(nombre: String) {
+        lista.removeAll { it.nombre.equals(nombre, ignoreCase = true) }
     }
 }

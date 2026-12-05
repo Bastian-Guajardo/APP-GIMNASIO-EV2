@@ -4,81 +4,91 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 
 class ListActivity : AppCompatActivity() {
 
-    private lateinit var layoutMisEjercicios: LinearLayout
+    private lateinit var rvEjercicios: RecyclerView
     private lateinit var txtListaVacia: TextView
     private lateinit var btnAbrirIA: Button
     private lateinit var btnNuevaRutina: Button
     private lateinit var btnCerrarSesion: Button
 
+    private lateinit var adapter: EjercicioAdapter
+    private lateinit var auth: FirebaseAuth
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_list)
 
-        // Enlazamos las vistas del layout
-        layoutMisEjercicios = findViewById(R.id.layoutMisEjercicios)
+        auth = FirebaseAuth.getInstance()
+
+        // Enlazamos las vistas del layout con findViewById
+        rvEjercicios = findViewById(R.id.rvEjercicios)
         txtListaVacia = findViewById(R.id.txtListaVacia)
         btnAbrirIA = findViewById(R.id.btnAbrirIA)
         btnNuevaRutina = findViewById(R.id.btnNuevaRutina)
         btnCerrarSesion = findViewById(R.id.btnCerrarSesion)
 
-        btnAbrirIA.setOnClickListener {
-            val intent = Intent(this, IaActivity::class.java)
-            startActivity(intent)
-        }
+        // Configurar RecyclerView
+        rvEjercicios.layoutManager = LinearLayoutManager(this)
 
-        btnNuevaRutina.setOnClickListener {
-            val intent = Intent(this, AddActivity::class.java)
-            startActivity(intent)
-        }
+        adapter = EjercicioAdapter(
+            listaEjercicios = MisEjercicios.lista,
+            onItemClick = { ejercicio ->
+                val intent = Intent(this, DetailActivity::class.java).apply {
+                    putExtra("NOMBRE", ejercicio.nombre)
+                    putExtra("GRUPO", ejercicio.grupo)
+                    putExtra("SERIES", ejercicio.series)
+                    putExtra("DESCANSO", ejercicio.descanso)
+                }
+                startActivity(intent)
+            },
+            onIncrementClick = { ejercicio, posicion ->
+                adapter.notifyItemChanged(posicion)
+            }
+        )
 
-        btnCerrarSesion.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
+        rvEjercicios.adapter = adapter
     }
 
-    // onResume se ejecuta cada vez que volvemos a esta pantalla,
-    // asi la lista se actualiza con lo que se agrego en la pantalla Agregar
     override fun onResume() {
         super.onResume()
-        mostrarMisEjercicios()
+        actualizarLista()
     }
 
-    private fun mostrarMisEjercicios() {
-        layoutMisEjercicios.removeAllViews()
-
-        // Si todavia no hay nada, mostramos el mensaje y no armamos filas
+    private fun actualizarLista() {
         if (MisEjercicios.lista.isEmpty()) {
             txtListaVacia.visibility = View.VISIBLE
-            return
+            rvEjercicios.visibility = View.GONE
+        } else {
+            txtListaVacia.visibility = View.GONE
+            rvEjercicios.visibility = View.VISIBLE
+            adapter.notifyDataSetChanged()
         }
+    }
 
-        txtListaVacia.visibility = View.GONE
+    // Funcion vinculada mediante android:onClick en el XML para el boton IA
+    fun onAbrirIAClick(view: View) {
+        val intent = Intent(this, IaActivity::class.java)
+        startActivity(intent)
+    }
 
-        for (ejercicio in MisEjercicios.lista) {
-            // Inflamos la fila item_ejercicio.xml y le ponemos el nombre
-            val fila = layoutInflater.inflate(R.layout.item_ejercicio, layoutMisEjercicios, false)
-            val txtNombre = fila.findViewById<TextView>(R.id.txtNombreEjercicio)
-            val btnVer = fila.findViewById<Button>(R.id.btnAccionEjercicio)
+    // Funcion vinculada mediante android:onClick en el XML para el boton Agregar
+    fun onAgregarClick(view: View) {
+        val intent = Intent(this, AddActivity::class.java)
+        startActivity(intent)
+    }
 
-            txtNombre.text = ejercicio
-            btnVer.text = getString(R.string.btn_ver)
-
-            btnVer.setOnClickListener {
-                // Le pasamos el nombre del ejercicio a la pantalla de detalle
-                val intent = Intent(this, DetailActivity::class.java)
-                intent.putExtra("EJERCICIO_NOMBRE", ejercicio)
-                startActivity(intent)
-            }
-
-            layoutMisEjercicios.addView(fila)
-        }
+    // Funcion vinculada mediante android:onClick en el XML para la X / Cerrar sesion
+    fun onCerrarSesionClick(view: View) {
+        auth.signOut()
+        val intent = Intent(this, LoginActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 }

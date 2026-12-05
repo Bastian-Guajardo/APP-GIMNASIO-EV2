@@ -26,6 +26,8 @@
     <string name="subtitulo_registro">Completa tus datos para crear tu cuenta</string>
     <string name="etiqueta_nombre">Nombre Completo</string>
     <string name="hint_nombre">Ej: Alex Atleta</string>
+    <string name="etiqueta_confirm_password">Repetir Contraseña</string>
+    <string name="hint_confirm_password">Repite tu contraseña</string>
     <string name="pregunta_nivel_entrenamiento">¿Cuál es tu nivel?</string>
     <string name="rb_nivel_principiante">Principiante</string>
     <string name="rb_nivel_intermedio">Intermedio</string>
@@ -34,6 +36,7 @@
     <string name="cb_fuerza">Fuerza</string>
     <string name="cb_definicion">Definición</string>
     <string name="cb_salud">Salud</string>
+    <string name="cb_terminos">Acepto los términos y condiciones</string>
     <string name="btn_registrarse">Crear Mi Cuenta</string>
     <string name="btn_volver_login">¿Ya tienes cuenta? Inicia sesión</string>
 

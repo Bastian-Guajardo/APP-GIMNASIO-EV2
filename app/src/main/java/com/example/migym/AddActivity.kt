@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
@@ -13,10 +14,11 @@ import androidx.appcompat.app.AppCompatActivity
 class AddActivity : AppCompatActivity() {
 
     private lateinit var spnGrupoMuscular: Spinner
+    private lateinit var edtBuscarEjercicio: EditText
+    private lateinit var btnBuscarEjercicio: Button
     private lateinit var layoutEjercicios: LinearLayout
     private lateinit var btnVolverDeAgregar: Button
 
-    // Los ejercicios de cada grupo, en el mismo orden que el Spinner
     private val arreglosPorGrupo = intArrayOf(
         R.array.ejercicios_pecho,
         R.array.ejercicios_espalda,
@@ -29,12 +31,13 @@ class AddActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add)
 
-        // Enlazamos las vistas del layout
+        // Enlazamos las vistas del layout con findViewById
         spnGrupoMuscular = findViewById(R.id.spnGrupoMuscular)
+        edtBuscarEjercicio = findViewById(R.id.edtBuscarEjercicio)
+        btnBuscarEjercicio = findViewById(R.id.btnBuscarEjercicio)
         layoutEjercicios = findViewById(R.id.layoutEjercicios)
         btnVolverDeAgregar = findViewById(R.id.btnVolverDeAgregar)
 
-        // Cuando se elige un grupo en el Spinner, mostramos los ejercicios de ese grupo
         spnGrupoMuscular.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(padre: AdapterView<*>?, vista: View?, posicion: Int, id: Long) {
                 mostrarEjercicios(posicion)
@@ -43,33 +46,49 @@ class AddActivity : AppCompatActivity() {
             override fun onNothingSelected(padre: AdapterView<*>?) {
             }
         }
-
-        btnVolverDeAgregar.setOnClickListener {
-            finish()
-        }
     }
 
-    // Arma la lista de ejercicios del grupo elegido
+    // Funcion vinculada mediante android:onClick en el XML para el boton Buscar
+    fun onBuscarClick(view: View) {
+        val buscado = edtBuscarEjercicio.text.toString().trim()
+
+        // Validar campo vacio con .error y requestFocus()
+        if (buscado.isEmpty()) {
+            edtBuscarEjercicio.error = "Ingrese un término de búsqueda"
+            edtBuscarEjercicio.requestFocus()
+            return
+        }
+
+        val opcionSpinner = spnGrupoMuscular.selectedItem.toString()
+        Toast.makeText(this, "Grupo: $opcionSpinner | Buscado: $buscado", Toast.LENGTH_SHORT).show()
+    }
+
+    // Funcion vinculada mediante android:onClick en el XML para volver a la Lista
+    fun onVolverDeAgregarClick(view: View) {
+        finish()
+    }
+
     private fun mostrarEjercicios(posicionGrupo: Int) {
         val ejercicios = resources.getStringArray(arreglosPorGrupo[posicionGrupo])
+        val grupoSeleccionado = spnGrupoMuscular.selectedItem.toString()
 
-        // Borramos las filas del grupo anterior
         layoutEjercicios.removeAllViews()
 
         for (ejercicio in ejercicios) {
-            // Inflamos la fila item_ejercicio.xml y le ponemos el nombre
             val fila = layoutInflater.inflate(R.layout.item_ejercicio, layoutEjercicios, false)
             val txtNombre = fila.findViewById<TextView>(R.id.txtNombreEjercicio)
+            val txtInfo = fila.findViewById<TextView>(R.id.txtInfoEjercicio)
             val btnAgregar = fila.findViewById<Button>(R.id.btnAccionEjercicio)
 
             txtNombre.text = ejercicio
-            btnAgregar.text = getString(R.string.btn_mas)
+            txtInfo.text = grupoSeleccionado
+            btnAgregar.text = "+"
 
             btnAgregar.setOnClickListener {
-                if (MisEjercicios.agregar(ejercicio)) {
+                if (MisEjercicios.agregar(ejercicio, grupoSeleccionado)) {
                     Toast.makeText(this, "Agregado: $ejercicio", Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(this, "Ese ejercicio ya esta en tu lista", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Ese ejercicio ya está en tu lista", Toast.LENGTH_SHORT).show()
                 }
             }
 

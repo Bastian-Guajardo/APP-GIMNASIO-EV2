@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    item_ejercicio.xml: una sola fila con el nombre de un ejercicio y un boton.
-    Esta fila se repite por cada ejercicio. Kotlin la infla con LayoutInflater,
-    le pone el nombre y la agrega al LinearLayout de la pantalla.
--->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/EstiloTarjetaGym"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -25,22 +21,41 @@
             android:src="@drawable/ic_fitness_routine"
             android:contentDescription="@string/cd_icono_rutina" />
 
-        <!-- Nombre del ejercicio. layout_weight=1 hace que ocupe el espacio que sobra -->
-        <TextView
-            android:id="@+id/txtNombreEjercicio"
+        <!-- Nombre e informacion del ejercicio -->
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textColor="@color/texto_primario"
-            android:textSize="15sp" />
+            android:orientation="vertical">
 
-        <!-- Boton de la fila. El texto se le pone desde Kotlin -->
+            <TextView
+                android:id="@+id/txtNombreEjercicio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texto_primario"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtInfoEjercicio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/texto_secundario"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <!-- Boton de la fila que incrementa el valor numerico -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAccionEjercicio"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minWidth="64dp"
-            android:textSize="14sp" />
+            android:text="@string/btn_mas"
+            android:textColor="@color/primario"
+            android:textSize="13sp" />
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -1,6 +1,7 @@
 package com.example.migym
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -13,31 +14,37 @@ class IaActivity : AppCompatActivity() {
     private lateinit var btnPreguntarIA: Button
     private lateinit var txtRespuestaIA: TextView
     private lateinit var btnVolverDeIA: Button
+    private lateinit var btnCerrarIA: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ia)
 
-        // Enlazamos las vistas del layout
+        // Enlazamos las vistas del layout con findViewById
         edtPromptIA = findViewById(R.id.edtPromptIA)
         btnPreguntarIA = findViewById(R.id.btnPreguntarIA)
         txtRespuestaIA = findViewById(R.id.txtRespuestaIA)
         btnVolverDeIA = findViewById(R.id.btnVolverDeIA)
+        btnCerrarIA = findViewById(R.id.btnCerrarIA)
+    }
 
-        btnPreguntarIA.setOnClickListener {
-            val consulta = edtPromptIA.text.toString().trim()
-            if (consulta.isEmpty()) {
-                Toast.makeText(this, "Por favor ingrese su consulta para el Entrenador IA", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
+    // Funcion vinculada mediante android:onClick en el XML para consultar a la IA
+    fun onPreguntarIAClick(view: View) {
+        val consulta = edtPromptIA.text.toString().trim()
 
-            Toast.makeText(this, getString(R.string.msg_ia_procesando), Toast.LENGTH_SHORT).show()
-            // Por ahora la respuesta es de ejemplo, todavia no se conecta a internet
-            txtRespuestaIA.text = "Tu consulta fue: \"$consulta\". Te recomiendo entrenar con constancia, descansar bien entre series y tomar suficiente agua durante el entrenamiento."
+        // Validar campo vacio con .error y requestFocus()
+        if (consulta.isEmpty()) {
+            edtPromptIA.error = "Ingrese su consulta para el Entrenador IA"
+            edtPromptIA.requestFocus()
+            return
         }
 
-        btnVolverDeIA.setOnClickListener {
-            finish()
-        }
+        Toast.makeText(this, getString(R.string.msg_ia_procesando), Toast.LENGTH_SHORT).show()
+        txtRespuestaIA.text = "Respuesta del Entrenador IA para: \"$consulta\":\n\nTe recomiendo entrenar con constancia, progresar en peso o repeticiones cada semana, descansar entre 60 y 90 segundos por serie y mantenerte hidratado."
+    }
+
+    // Funcion vinculada mediante android:onClick en el XML para cerrar / volver a la lista con finish()
+    fun onCerrarIAClick(view: View) {
+        finish()
     }
 }

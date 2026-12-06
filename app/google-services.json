@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "123456789012",
-    "project_id": "migym-app-nacap",
-    "storage_bucket": "migym-app-nacap.appspot.com"
+    "project_number": "418453223032",
+    "project_id": "app-gimnasio-844a4",
+    "storage_bucket": "app-gimnasio-844a4.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:123456789012:android:abcdef1234567890",
+        "mobilesdk_app_id": "1:418453223032:android:f53a0738eec5c889f31f8d",
         "android_client_info": {
           "package_name": "com.example.migym"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDummyKeyForNacapGymAppEvaluation123"
+          "current_key": "AIzaSyBy4Ek52B1s5_ctOqEumQmSaVSko1EFikU"
         }
       ],
       "services": {

@@ -41,10 +41,10 @@ class ListActivity : AppCompatActivity() {
             listaEjercicios = MisEjercicios.lista,
             onItemClick = { ejercicio ->
                 val intent = Intent(this, DetailActivity::class.java).apply {
-                    putExtra("NOMBRE", ejercicio.nombre)
-                    putExtra("GRUPO", ejercicio.grupo)
-                    putExtra("SERIES", ejercicio.series)
-                    putExtra("DESCANSO", ejercicio.descanso)
+                    putExtra(DetailActivity.EXTRA_NOMBRE, ejercicio.nombre)
+                    putExtra(DetailActivity.EXTRA_GRUPO, ejercicio.grupo)
+                    putExtra(DetailActivity.EXTRA_SERIES, ejercicio.series)
+                    putExtra(DetailActivity.EXTRA_DESCANSO, ejercicio.descanso)
                 }
                 startActivity(intent)
             },

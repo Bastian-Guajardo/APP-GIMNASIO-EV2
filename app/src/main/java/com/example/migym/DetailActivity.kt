@@ -9,6 +9,17 @@ import androidx.appcompat.app.AppCompatActivity
 
 class DetailActivity : AppCompatActivity() {
 
+    // Las claves del Intent viven aqui, en la pantalla que recibe los datos.
+    // Asi la Lista y el Detalle usan la misma constante y no un texto escrito
+    // a mano en cada archivo, donde una letra distinta pasaria sin error de
+    // compilacion y el dato llegaria vacio.
+    companion object {
+        const val EXTRA_NOMBRE = "NOMBRE"
+        const val EXTRA_GRUPO = "GRUPO"
+        const val EXTRA_SERIES = "SERIES"
+        const val EXTRA_DESCANSO = "DESCANSO"
+    }
+
     private lateinit var txtDetalleNombre: TextView
     private lateinit var txtDetalleGrupo: TextView
     private lateinit var txtDetalleSeries: TextView
@@ -31,10 +42,10 @@ class DetailActivity : AppCompatActivity() {
         btnVolverLista = findViewById(R.id.btnVolverLista)
 
         // Recibimos los datos enviados por la pantalla de la lista usando getStringExtra y getIntExtra
-        nombreEjercicio = intent.getStringExtra("NOMBRE") ?: ""
-        val grupo = intent.getStringExtra("GRUPO") ?: "General"
-        val series = intent.getIntExtra("SERIES", 0)
-        val descanso = intent.getStringExtra("DESCANSO") ?: "60 seg"
+        nombreEjercicio = intent.getStringExtra(EXTRA_NOMBRE) ?: ""
+        val grupo = intent.getStringExtra(EXTRA_GRUPO) ?: "General"
+        val series = intent.getIntExtra(EXTRA_SERIES, 0)
+        val descanso = intent.getStringExtra(EXTRA_DESCANSO) ?: "60 seg"
 
         txtDetalleNombre.text = nombreEjercicio
         txtDetalleGrupo.text = grupo

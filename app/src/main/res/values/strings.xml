@@ -62,10 +62,14 @@
 
     <!-- Pantalla 5: Detalle del Ejercicio -->
     <string name="titulo_detalle">Detalle del Ejercicio</string>
-    <string name="detalle_etiqueta_series">Series sugeridas:</string>
-    <string name="detalle_series">4 series de 10 a 12 repeticiones</string>
+    <string name="detalle_etiqueta_series">Series:</string>
     <string name="detalle_etiqueta_descanso">Descanso:</string>
-    <string name="detalle_descanso_ejemplo">Entre 60 y 90 segundos entre series</string>
+
+    <!-- quantity evita que diga "1 series" cuando queda una sola -->
+    <plurals name="detalle_series_valor">
+        <item quantity="one">%1$d serie</item>
+        <item quantity="other">%1$d series</item>
+    </plurals>
     <string name="btn_quitar_ejercicio">Quitar de mi lista</string>
     <string name="btn_volver_lista">Volver a la Lista</string>
 

@@ -49,7 +49,8 @@ class DetailActivity : AppCompatActivity() {
 
         txtDetalleNombre.text = nombreEjercicio
         txtDetalleGrupo.text = grupo
-        txtDetalleSeries.text = "$series series completadas/programadas"
+        txtDetalleSeries.text =
+            resources.getQuantityString(R.plurals.detalle_series_valor, series, series)
         txtDetalleDescanso.text = descanso
     }
 

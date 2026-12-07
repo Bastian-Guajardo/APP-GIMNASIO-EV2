@@ -54,6 +54,10 @@
     <string name="etiqueta_grupo_muscular">Grupo muscular</string>
     <string name="etiqueta_ejercicios_disponibles">Ejercicios disponibles</string>
     <string name="btn_mas">+</string>
+
+    <!-- Textos de la fila del RecyclerView (item_ejercicio.xml) -->
+    <string name="btn_mas_serie">+1 Serie</string>
+    <string name="fila_grupo_series">%1$s • %2$d series</string>
     <string name="btn_volver_mi_lista">Volver a mi lista</string>
 
     <!-- Pantalla 5: Detalle del Ejercicio -->

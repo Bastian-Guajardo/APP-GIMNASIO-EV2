@@ -82,7 +82,7 @@ class AddActivity : AppCompatActivity() {
 
             txtNombre.text = ejercicio
             txtInfo.text = grupoSeleccionado
-            btnAgregar.text = "+"
+            btnAgregar.text = getString(R.string.btn_mas)
 
             btnAgregar.setOnClickListener {
                 if (MisEjercicios.agregar(ejercicio, grupoSeleccionado)) {

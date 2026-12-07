@@ -28,8 +28,12 @@ class EjercicioAdapter(
     override fun onBindViewHolder(holder: EjercicioViewHolder, position: Int) {
         val ejercicio = listaEjercicios[position]
         holder.txtNombre.text = ejercicio.nombre
-        holder.txtInfo.text = "${ejercicio.grupo} • ${ejercicio.series} series"
-        holder.btnAccion.text = "+1 Serie"
+        // Los textos salen de strings.xml y no escritos a mano en el codigo
+        val contexto = holder.itemView.context
+        holder.txtInfo.text = contexto.getString(
+            R.string.fila_grupo_series, ejercicio.grupo, ejercicio.series
+        )
+        holder.btnAccion.text = contexto.getString(R.string.btn_mas_serie)
 
         // La fila completa se programa con setOnClickListener.
         // Se usa bindingAdapterPosition y no el parametro position, porque el

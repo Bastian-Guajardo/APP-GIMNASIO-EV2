@@ -31,16 +31,28 @@ class EjercicioAdapter(
         holder.txtInfo.text = "${ejercicio.grupo} • ${ejercicio.series} series"
         holder.btnAccion.text = "+1 Serie"
 
-        // La fila completa se programa con setOnClickListener
+        // La fila completa se programa con setOnClickListener.
+        // Se usa bindingAdapterPosition y no el parametro position, porque el
+        // position del onBind queda fijo dentro del lambda y si la lista cambia
+        // apuntaria a la fila equivocada.
         holder.itemView.setOnClickListener {
-            onItemClick(ejercicio)
+            val posicion = holder.bindingAdapterPosition
+            if (posicion == RecyclerView.NO_POSITION) return@setOnClickListener
+
+            onItemClick(listaEjercicios[posicion])
         }
 
         // El boton de la fila se programa con setOnClickListener
         holder.btnAccion.setOnClickListener {
-            ejercicio.series += 1
-            holder.txtInfo.text = "${ejercicio.grupo} • ${ejercicio.series} series"
-            onIncrementClick(ejercicio, position)
+            val posicion = holder.bindingAdapterPosition
+            if (posicion == RecyclerView.NO_POSITION) return@setOnClickListener
+
+            val ejercicioTocado = listaEjercicios[posicion]
+            ejercicioTocado.series += 1
+
+            // No se escribe el texto a mano: la Lista llama a notifyItemChanged
+            // y onBindViewHolder vuelve a dibujar la fila con el valor nuevo.
+            onIncrementClick(ejercicioTocado, posicion)
         }
     }
 
